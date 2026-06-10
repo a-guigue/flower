@@ -5,8 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Un Bouquet de Fleurs pour Toi</title>
     <style>
+        @font-face {
+            font-family: 'apple';
+            src: url('/fonts/apple.ttf') format('ttf');
+            font-weight: normal;
+            font-style: normal;
+        }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'apple', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: linear-gradient(135deg, #ffe6eb, #e8f5e9);
             height: 100vh;
             margin: 0;
@@ -46,7 +52,6 @@
             transform: scale(0.95);
         }
 
-        /* Conteneur du bouquet SVG */
         #bouquet-container {
             width: 300px;
             height: 300px;
@@ -107,10 +112,8 @@
         const bouquet = document.getElementById('bouquet-container');
 
         button.addEventListener('click', () => {
-            // Fait apparaître le bouquet avec l'animation CSS
             bouquet.classList.add('show');
             
-            // Change le texte du bouton
             button.textContent = "Regarde comme c'est joli ! ✨";
             button.style.backgroundColor = "#4caf50";
             button.style.boxShadow = "0 4px 15px rgba(76, 175, 80, 0.4)";
