@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Bouquet de Fleurs pour Toi</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #ffe6eb, #e8f5e9);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        h1 {
+            color: #d81b60;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .btn-surprise {
+            background-color: #d81b60;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
+            transition: transform 0.2s, background-color 0.2s;
+            z-index: 10;
+        }
+
+        .btn-surprise:hover {
+            background-color: #c2185b;
+            transform: scale(1.05);
+        }
+
+        .btn-surprise:active {
+            transform: scale(0.95);
+        }
+
+        /* Conteneur du bouquet SVG */
+        #bouquet-container {
+            width: 300px;
+            height: 300px;
+            margin-top: 30px;
+            opacity: 0;
+            transform: scale(0.5) translateY(50px);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        #bouquet-container.show {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Une petite surprise...</h1>
+    <button class="btn-surprise" id="flowerBtn">Clique ici !</button>
+
+    <div id="bouquet-container">
+        <svg viewBox="0 0 200 200" width="100%" height="100%">
+            <path d="M100,180 L80,100" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+            <path d="M100,180 L100,90" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+            <path d="M100,180 L120,100" stroke="#4caf50" stroke-width="4" stroke-linecap="round"/>
+            
+            <path d="M90,150 Q100,155 110,150 Q120,135 100,145 Q80,135 90,150" fill="#ff4081"/>
+            <circle cx="100" cy="148" r="5" fill="#e91e63"/>
+
+            <g transform="translate(75, 95)">
+                <circle cx="0" cy="-15" r="12" fill="#29b6f6"/>
+                <circle cx="15" cy="0" r="12" fill="#29b6f6"/>
+                <circle cx="0" cy="15" r="12" fill="#29b6f6"/>
+                <circle cx="-15" cy="0" r="12" fill="#29b6f6"/>
+                <circle cx="0" cy="0" r="10" fill="#fff176"/>
+            </g>
+
+            <g transform="translate(125, 95)">
+                <circle cx="0" cy="-15" r="12" fill="#ec407a"/>
+                <circle cx="15" cy="0" r="12" fill="#ec407a"/>
+                <circle cx="0" cy="15" r="12" fill="#ec407a"/>
+                <circle cx="-15" cy="0" r="12" fill="#ec407a"/>
+                <circle cx="0" cy="0" r="10" fill="#fff176"/>
+            </g>
+
+            <g transform="translate(100, 70)">
+                <circle cx="0" cy="-18" r="14" fill="#ab47bc"/>
+                <circle cx="18" cy="0" r="14" fill="#ab47bc"/>
+                <circle cx="0" cy="18" r="14" fill="#ab47bc"/>
+                <circle cx="-18" cy="0" r="14" fill="#ab47bc"/>
+                <circle cx="0" cy="0" r="12" fill="#ffca28"/>
+            </g>
+        </svg>
+    </div>
+
+    <script>
+        const button = document.getElementById('flowerBtn');
+        const bouquet = document.getElementById('bouquet-container');
+
+        button.addEventListener('click', () => {
+            // Fait apparaître le bouquet avec l'animation CSS
+            bouquet.classList.add('show');
+            
+            // Change le texte du bouton
+            button.textContent = "Regarde comme c'est joli ! ✨";
+            button.style.backgroundColor = "#4caf50";
+            button.style.boxShadow = "0 4px 15px rgba(76, 175, 80, 0.4)";
+        });
+    </script>
+</body>
+</html>
