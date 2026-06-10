@@ -4,67 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Un Bouquet de Fleurs pour Toi</title>
+    <link rel="stylesheet" href="style.css">
     <style>
-        @font-face {
-            font-family: 'apple';
-            src: url('/fonts/apple.ttf') format('ttf');
-            font-weight: normal;
-            font-style: normal;
-        }
-        body {
-            font-family: 'apple', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #ffe6eb, #e8f5e9);
-            height: 100vh;
-            margin: 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-        }
-
-        h1 {
-            color: #d81b60;
-            margin-bottom: 20px;
-            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
-        }
-
-        .btn-surprise {
-            background-color: #d81b60;
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 18px;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(216, 27, 96, 0.4);
-            transition: transform 0.2s, background-color 0.2s;
-            z-index: 10;
-        }
-
-        .btn-surprise:hover {
-            background-color: #c2185b;
-            transform: scale(1.05);
-        }
-
-        .btn-surprise:active {
-            transform: scale(0.95);
-        }
-
-        #bouquet-container {
-            width: 300px;
-            height: 300px;
-            margin-top: 30px;
-            opacity: 0;
-            transform: scale(0.5) translateY(50px);
-            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-
-        #bouquet-container.show {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
     </style>
 </head>
 <body>
@@ -107,17 +48,6 @@
         </svg>
     </div>
 
-    <script>
-        const button = document.getElementById('flowerBtn');
-        const bouquet = document.getElementById('bouquet-container');
-
-        button.addEventListener('click', () => {
-            bouquet.classList.add('show');
-            
-            button.textContent = "Regarde comme c'est joli ! ✨";
-            button.style.backgroundColor = "#4caf50";
-            button.style.boxShadow = "0 4px 15px rgba(76, 175, 80, 0.4)";
-        });
-    </script>
+    <script type="text/javascript" src="script.js"></script>
 </body>
 </html>
